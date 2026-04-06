@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TripWise — The Mountains Are Calling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Unbounded:wght@300;400;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div>
+    <div class="nav-logo">TRIPWISE<span>Budget-first · India Travel</span></div>
+  </div>
+  <div class="nav-links">
+    <span class="nav-link" onclick="scrollTo('search-section')">Search</span>
+    <span class="nav-link" onclick="scrollTo('results-section')">Results</span>
+    <span class="nav-link" onclick="scrollTo('budget-section')">Budget</span>
+    <button class="nav-cta" onclick="scrollTo('search-section')">Plan Trip</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="hero">
+  <div class="hero-sky"></div>
+  <div class="stars" id="stars"></div>
+  <div class="moon"></div>
+  <!-- Mountain SVG -->
+  <svg viewBox="0 0 1440 500" preserveAspectRatio="none" style="position:absolute;bottom:0;width:100%;height:60%">
+    <defs>
+      <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f2210"/><stop offset="100%" stop-color="#071507"/></linearGradient>
+      <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#163016"/><stop offset="100%" stop-color="#0a1a0a"/></linearGradient>
+      <linearGradient id="m3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e3e1e"/><stop offset="100%" stop-color="#0f230f"/></linearGradient>
+    </defs>
+    <!-- Far mountains -->
+    <polygon points="0,500 200,180 420,280 650,100 900,220 1150,80 1340,200 1440,150 1440,500" fill="url(#m1)" opacity=".7"/>
+    <!-- Mid mountains -->
+    <polygon points="0,500 100,300 280,200 500,320 700,160 950,280 1200,140 1380,250 1440,220 1440,500" fill="url(#m2)" opacity=".85"/>
+    <!-- Near mountains -->
+    <polygon points="0,500 150,380 320,280 550,400 720,240 900,360 1100,260 1300,380 1440,320 1440,500" fill="url(#m3)"/>
+    <!-- Snow caps far -->
+    <polygon points="650,100 620,145 650,130 680,145" fill="#c8f0c8" opacity=".6"/>
+    <polygon points="1150,80 1120,125 1150,112 1180,125" fill="#c8f0c8" opacity=".6"/>
+    <polygon points="200,180 178,215 200,205 222,215" fill="#c8f0c8" opacity=".4"/>
+    <!-- Snow caps mid -->
+    <polygon points="700,160 675,198 700,185 725,198" fill="#d8f5d8" opacity=".7"/>
+    <polygon points="1200,140 1175,178 1200,165 1225,178" fill="#d8f5d8" opacity=".7"/>
+  </svg>
+  <!-- Foreground trees silhouette -->
+  <svg viewBox="0 0 1440 120" preserveAspectRatio="none" style="position:absolute;bottom:0;width:100%;height:120px">
+    <rect width="1440" height="120" fill="#050d05"/>
+    <!-- Trees pattern -->
+    <g fill="#0a180a">
+      <polygon points="30,120 50,60 70,120"/><polygon points="55,120 75,70 95,120"/>
+      <polygon points="100,120 125,45 150,120"/><polygon points="135,120 155,65 175,120"/>
+      <polygon points="180,120 205,50 230,120"/><polygon points="220,120 240,72 260,120"/>
+      <polygon points="280,120 310,38 340,120"/><polygon points="320,120 345,58 370,120"/>
+      <polygon points="380,120 405,48 430,120"/><polygon points="420,120 445,65 470,120"/>
+      <polygon points="500,120 530,35 560,120"/><polygon points="545,120 570,55 595,120"/>
+      <polygon points="620,120 650,42 680,120"/><polygon points="665,120 690,62 715,120"/>
+      <polygon points="740,120 770,38 800,120"/><polygon points="780,120 805,58 830,120"/>
+      <polygon points="860,120 890,44 920,120"/><polygon points="905,120 930,65 955,120"/>
+      <polygon points="990,120 1020,36 1050,120"/><polygon points="1035,120 1060,56 1085,120"/>
+      <polygon points="1120,120 1150,42 1180,120"/><polygon points="1165,120 1190,62 1215,120"/>
+      <polygon points="1250,120 1280,38 1310,120"/><polygon points="1295,120 1320,58 1345,120"/>
+      <polygon points="1370,120 1395,48 1420,120"/><polygon points="1405,120 1425,68 1445,120"/>
+    </g>
+  </svg>
+  <div class="hero-content">
+    <span class="hero-tag">Budget Travel · Pan India</span>
+    <h1 class="hero-title">The Mountains<span class="accent">Are Calling.</span></h1>
+    <p class="hero-sub">Find the cheapest flights, trains & buses across India. See exactly how much you save on every booking.</p>
+    <div class="hero-badges">
+      <span class="hero-badge">✈ Flights</span>
+      <span class="hero-badge">🚂 Trains</span>
+      <span class="hero-badge">🚌 Buses</span>
+      <span class="hero-badge">💰 Live Savings</span>
+    </div>
+    <div class="hero-scroll" onclick="scrollTo('search-section')">
+      <span>Start Planning</span>
+      <div class="hero-scroll-arrow"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div class="app-section" id="search-section">
+<div class="container">
+
+  <!-- SEARCH PANEL -->
+  <div class="section-eyebrow">Route Planner</div>
+  <h2 class="section-heading">Where are you headed?</h2>
+  <div class="search-panel">
+    <div class="search-grid">
+      <div class="inp-wrap inp-icon">
+        <div class="inp-label">From City<span class="sub">Origin</span></div>
+        <span class="inp-icon-sym">🏙</span>
+        <select class="inp" id="from">
+          <option value="DEL">New Delhi</option>
+          <option value="BOM">Mumbai</option>
+          <option value="BLR">Bengaluru</option>
+          <option value="CCU">Kolkata</option>
+          <option value="MAA">Chennai</option>
+          <option value="HYD">Hyderabad</option>
+          <option value="COK">Kochi</option>
+          <option value="PNQ">Pune</option>
+          <option value="JAI">Jaipur</option>
+          <option value="AMD">Ahmedabad</option>
+          <option value="IXZ">Port Blair</option>
+          <option value="IXL">Leh</option>
+        </select>
+      </div>
+      <div class="inp-wrap inp-icon">
+        <div class="inp-label">To City<span class="sub">Destination</span></div>
+        <span class="inp-icon-sym">📍</span>
+        <select class="inp" id="to">
+          <option value="GOI">Goa</option>
+          <option value="DEL">New Delhi</option>
+          <option value="BOM">Mumbai</option>
+          <option value="BLR">Bengaluru</option>
+          <option value="CCU">Kolkata</option>
+          <option value="MAA">Chennai</option>
+          <option value="HYD">Hyderabad</option>
+          <option value="COK">Kochi</option>
+          <option value="IXL">Leh</option>
+          <option value="IXZ">Port Blair</option>
+          <option value="SXR">Srinagar</option>
+          <option value="VNS">Varanasi</option>
+        </select>
+      </div>
+      <div class="inp-wrap">
+        <div class="inp-label">Date<span class="sub">Travel date</span></div>
+        <input type="date" class="inp" id="tdate">
+      </div>
+      <div class="inp-wrap">
+        <div class="inp-label">Passengers<span class="sub">Adults</span></div>
+        <select class="inp" id="pax">
+          <option value="1">1 Adult</option>
+          <option value="2">2 Adults</option>
+          <option value="3">3 Adults</option>
+          <option value="4">4 Adults</option>
+          <option value="5">5 Adults</option>
+        </select>
+      </div>
+      <div class="inp-wrap">
+        <div class="inp-label">Action<span class="sub">&nbsp;</span></div>
+        <button class="search-btn" id="search-btn">SEARCH ↗</button>
+      </div>
+    </div>
+    <!-- Budget Row -->
+    <div class="budget-row">
+      <div>
+        <div class="inp-label">Max Budget / Person</div>
+        <div class="budget-display-big" id="budget-display">₹3,500</div>
+        <input type="range" id="budget-slider" min="300" max="25000" step="100" value="3500" style="margin-top:10px">
+        <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--text4);font-family:'Space Mono',monospace;margin-top:4px"><span>₹300</span><span>₹25k</span></div>
+      </div>
+      <div>
+        <div class="inp-label">Date Flexibility</div>
+        <select class="inp" id="flex" style="margin-top:10px">
+          <option value="0">Exact date</option>
+          <option value="3" selected>±3 days (cheaper picks)</option>
+          <option value="7">±1 week</option>
+          <option value="14">±2 weeks</option>
+        </select>
+        <div style="font-size:10px;color:var(--text4);margin-top:6px">Flexible dates = more savings</div>
+      </div>
+      <div>
+        <div class="inp-label">Travel Class Preference</div>
+        <select class="inp" id="cls-pref" style="margin-top:10px">
+          <option value="any">Show all classes</option>
+          <option value="budget">Budget / Economy only</option>
+          <option value="moderate">Moderate & above</option>
+          <option value="premium">Premium only</option>
+        </select>
+        <div style="font-size:10px;color:var(--text4);margin-top:6px">Budget options save the most</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-row" id="stats-row" style="display:none">
+    <div class="stat-card"><div class="stat-label">Total Options</div><div class="stat-val" id="st-total">0</div><div class="stat-sub">across all modes</div></div>
+    <div class="stat-card"><div class="stat-label">Cheapest Flight</div><div class="stat-val" id="st-flight">—</div><div class="stat-sub">per person</div></div>
+    <div class="stat-card"><div class="stat-label">Cheapest Train</div><div class="stat-val" id="st-train">—</div><div class="stat-sub">per person</div></div>
+    <div class="stat-card"><div class="stat-label">Cheapest Bus</div><div class="stat-val" id="st-bus">—</div><div class="stat-sub">per person</div></div>
+    <div class="stat-card highlight"><div class="stat-label">Max You Save</div><div class="stat-val" id="st-save">—</div><div class="stat-sub" id="st-save-sub">best vs standard</div></div>
+  </div>
+
+  <!-- SAVINGS BANNER -->
+  <div class="savings-banner" id="savings-banner" style="display:none">
+    <div class="savings-left">
+      <div class="tag">Smart Booking Advantage</div>
+      <div class="title" id="sav-title">Book smart, travel far</div>
+      <div class="sub" id="sav-sub"></div>
+    </div>
+    <div class="savings-right">
+      <div class="tag">Total savings available</div>
+      <div class="amount" id="sav-amount">₹0</div>
+      <div class="pct" id="sav-pct"></div>
+    </div>
+  </div>
+
+  <!-- ROUTE VIZ -->
+  <div class="route-viz" id="route-viz" style="display:none">
+    <div class="section-eyebrow" style="margin-bottom:12px">Selected Route</div>
+    <div class="route-steps" id="route-steps"></div>
+  </div>
+
+</div>
+</div>
+
+<!-- RESULTS SECTION -->
+<div id="results-section" style="padding-bottom:60px">
+<div class="container">
+
+  <!-- FLIGHTS -->
+  <div class="transport-section" id="section-flight" style="display:none">
+    <div class="transport-header">
+      <div class="transport-title">
+        <div class="transport-icon icon-flight">✈️</div>
+        <div>
+          <div class="transport-name">Flights</div>
+          <div class="transport-count" id="flight-count">0 options</div>
+        </div>
+      </div>
+      <div class="transport-best">
+        <div class="label">Best Price From</div>
+        <div class="price" id="flight-best-price">—</div>
+        <div class="save" id="flight-best-save"></div>
+      </div>
+    </div>
+    <div class="cards-grid" id="flight-grid">
+      <div class="empty-state"><span class="empty-icon">✈️</span><div class="empty-text">Search to see flight options</div></div>
+    </div>
+  </div>
+
+  <!-- TRAINS -->
+  <div class="transport-section" id="section-train" style="display:none">
+    <div class="transport-header">
+      <div class="transport-title">
+        <div class="transport-icon icon-train">🚂</div>
+        <div>
+          <div class="transport-name">Trains</div>
+          <div class="transport-count" id="train-count">0 options</div>
+        </div>
+      </div>
+      <div class="transport-best">
+        <div class="label">Best Price From</div>
+        <div class="price" id="train-best-price">—</div>
+        <div class="save" id="train-best-save"></div>
+      </div>
+    </div>
+    <div class="cards-grid" id="train-grid"></div>
+  </div>
+
+  <!-- BUSES -->
+  <div class="transport-section" id="section-bus" style="display:none">
+    <div class="transport-header">
+      <div class="transport-title">
+        <div class="transport-icon icon-bus">🚌</div>
+        <div>
+          <div class="transport-name">Buses</div>
+          <div class="transport-count" id="bus-count">0 options</div>
+        </div>
+      </div>
+      <div class="transport-best">
+        <div class="label">Best Price From</div>
+        <div class="price" id="bus-best-price">—</div>
+        <div class="save" id="bus-best-save"></div>
+      </div>
+    </div>
+    <div class="cards-grid" id="bus-grid"></div>
+  </div>
+
+  <!-- INITIAL EMPTY -->
+  <div id="initial-empty" style="text-align:center;padding:80px 20px">
+    <span class="empty-icon" style="font-size:56px;display:block;margin-bottom:20px">🏔️</span>
+    <div style="font-family:'Unbounded',sans-serif;font-size:22px;font-weight:700;color:var(--text2);margin-bottom:12px">The mountains await</div>
+    <div class="empty-text" style="color:var(--text3)">Enter your route above and hit <strong>SEARCH</strong> to see<br>all flights, trains &amp; buses with budget savings.</div>
+  </div>
+
+</div>
+</div>
+
+<!-- BUDGET PLANNER -->
+<div class="app-section" id="budget-section" style="padding-top:0">
+<div class="container">
+  <hr class="section-divider">
+  <div class="section-eyebrow">Trip Budget Planner</div>
+  <h2 class="section-heading">Plan your total trip cost</h2>
+  <div class="budget-section">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
+      <div>
+        <div class="inp-label">Total Trip Budget</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:8px">
+          <span style="font-size:18px;color:var(--green);font-family:'Space Mono',monospace">₹</span>
+          <input type="number" class="inp" id="total-budget" value="15000" placeholder="15000" style="font-size:18px;font-family:'Space Mono',monospace;color:var(--green)">
+        </div>
+      </div>
+      <div>
+        <div class="inp-label">Accommodation / Night</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:8px">
+          <span style="font-size:18px;color:var(--amber);font-family:'Space Mono',monospace">₹</span>
+          <input type="number" class="inp" id="hotel-budget" value="1200" placeholder="1200">
+        </div>
+      </div>
+      <div>
+        <div class="inp-label">Number of Nights</div>
+        <input type="number" class="inp" id="nights" value="3" placeholder="3" style="margin-top:8px">
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:16px">
+      <div>
+        <div class="inp-label">Food Budget / Day</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:8px">
+          <span style="font-size:14px;color:var(--text3);font-family:'Space Mono',monospace">₹</span>
+          <input type="number" class="inp" id="food-budget" value="600" placeholder="600">
+        </div>
+      </div>
+      <div>
+        <div class="inp-label">Sightseeing / Activities</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:8px">
+          <span style="font-size:14px;color:var(--text3);font-family:'Space Mono',monospace">₹</span>
+          <input type="number" class="inp" id="activity-budget" value="1000" placeholder="1000">
+        </div>
+      </div>
+      <div>
+        <div class="inp-label">Local Transport</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:8px">
+          <span style="font-size:14px;color:var(--text3);font-family:'Space Mono',monospace">₹</span>
+          <input type="number" class="inp" id="local-budget" value="500" placeholder="500">
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:20px;display:flex;gap:12px">
+      <button class="search-btn" style="max-width:200px" onclick="calcBudget()">CALCULATE ↗</button>
+      <div style="font-size:12px;color:var(--text3);align-self:center">Enter your cheapest found travel cost and see if the trip fits your budget</div>
+    </div>
+    <!-- Results -->
+    <div id="budget-results" style="display:none">
+      <div class="budget-grid" style="margin-top:28px;padding-top:24px;border-top:1px solid var(--border)">
+        <div class="budget-item">
+          <div class="budget-item-label">Total Trip Cost</div>
+          <div class="budget-item-val" id="b-total">₹0</div>
+          <div class="budget-item-sub" id="b-total-sub"></div>
+          <div class="budget-bar-wrap">
+            <div class="budget-bar-label"><span>Spent</span><span id="b-pct">0%</span></div>
+            <div class="budget-bar"><div class="budget-bar-fill" id="b-fill" style="width:0%"></div></div>
+          </div>
+        </div>
+        <div class="budget-item">
+          <div class="budget-item-label">Budget Remaining</div>
+          <div class="budget-item-val" id="b-remaining" style="color:var(--green)">₹0</div>
+          <div class="budget-item-sub" id="b-remaining-sub"></div>
+        </div>
+        <div class="budget-item">
+          <div class="budget-item-label">Per Day Cost</div>
+          <div class="budget-item-val" id="b-perday" style="color:var(--teal)">₹0</div>
+          <div class="budget-item-sub" id="b-perday-sub"></div>
+        </div>
+      </div>
+      <table class="breakdown-table">
+        <thead><tr><th>Expense Category</th><th>Calculation</th><th>Amount</th></tr></thead>
+        <tbody id="breakdown-body"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- GLOBAL SAVINGS COUNTER -->
+<div style="background:var(--green5);border-top:1px solid var(--border2);padding:20px 40px;display:flex;align-items:center;justify-content:space-between;position:sticky;bottom:0;z-index:50" id="global-bar">
+  <div style="display:flex;gap:40px">
+    <div><div style="font-size:9px;color:var(--text3);font-family:'Space Mono',monospace;text-transform:uppercase;letter-spacing:1.5px">Trips Booked</div><div style="font-family:'Space Mono',monospace;font-size:20px;font-weight:700;color:var(--green)" id="g-trips">0</div></div>
+    <div><div style="font-size:9px;color:var(--text3);font-family:'Space Mono',monospace;text-transform:uppercase;letter-spacing:1.5px">Total Saved</div><div style="font-family:'Space Mono',monospace;font-size:20px;font-weight:700;color:var(--green)" id="g-saved">₹0</div></div>
+  </div>
+  <div style="font-size:11px;color:var(--text3)">Every smart booking puts money back in your pocket 🏔️</div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title" id="modal-title">Booking Summary</div>
+      <button class="modal-close" id="modal-close-btn">✕ Close</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
